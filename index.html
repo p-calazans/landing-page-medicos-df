@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento Tributário para Médicos DF - Economize até R$ 250k/ano</title>
+    <meta name="description" content="Consultoria especializada em planejamento tributário para médicos no DF. Calculadora gratuita mostra sua economia potencial em 90 segundos.">
+    <meta name="keywords" content="planejamento tributário médico, médico PJ Brasília, economia imposto médico DF, Fator R médico">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Economize até R$ 250k/ano em Impostos - Médicos DF">
+    <meta property="og:description" content="Calculadora gratuita mostra quanto você está pagando a mais.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Rocha & Calazans</div>
+                <div class="tagline">Planejamento Tributário para Médicos</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">
+                Médicos no DF Estão Pagando<br>
+                R$ 150-200 Mil a Mais em Impostos por Ano
+            </h1>
+            <p class="hero-subheadline">
+                Calculadora gratuita mostra sua economia potencial em 90 segundos.<br>
+                Sem burocracia, sem truques — apenas números reais baseados na sua situação.
+            </p>
+            <button class="cta-button cta-primary" onclick="scrollToCalculator()">
+                Calcular Minha Economia Agora
+            </button>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL -->
+    <section class="social-proof">
+        <div class="container">
+            <p class="social-proof-text">
+                Consultoria especializada que ajuda médicos no Distrito Federal a otimizar sua estrutura tributária de forma 100% legal. Economia média: R$ 200 mil por ano.
+            </p>
+        </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section id="calculadora" class="calculator-section">
+        <div class="container">
+            <h2 class="section-title">Descubra Sua Economia em 3 Passos:</h2>
+            
+            <div class="calculator-form">
+                <!-- PASSO 1: Renda -->
+                <div class="form-step">
+                    <label class="step-label">PASSO 1:</label>
+                    <h3 class="step-title">Qual sua renda bruta mensal média?</h3>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="sliderRenda" 
+                            min="10000" 
+                            max="100000" 
+                            step="5000" 
+                            value="40000"
+                            class="slider"
+                        >
+                        <div class="slider-labels">
+                            <span>R$ 10k</span>
+                            <span>R$ 100k</span>
+                        </div>
+                        <div class="slider-value" id="rendaDisplay">R$ 40.000/mês</div>
+                    </div>
+                </div>
+
+                <!-- PASSO 2: Regime Atual -->
+                <div class="form-step">
+                    <label class="step-label">PASSO 2:</label>
+                    <h3 class="step-title">Como você atua hoje?</h3>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="regime" value="pf_autonomo" checked>
+                            <span class="radio-content">
+                                <span class="radio-bullet"></span>
+                                <span class="radio-text">Pessoa Física (autônomo)</span>
+                            </span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="regime" value="pj_cnpj">
+                            <span class="radio-content">
+                                <span class="radio-bullet"></span>
+                                <span class="radio-text">Tenho CNPJ</span>
+                            </span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="regime" value="clt_hibrido">
+                            <span class="radio-content">
+                                <span class="radio-bullet"></span>
+                                <span class="radio-text">CLT + autônomo (híbrido)</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PASSO 3: Email -->
+                <div class="form-step">
+                    <label class="step-label">PASSO 3:</label>
+                    <h3 class="step-title">Email para receber resultado:</h3>
+                    <input 
+                        type="email" 
+                        id="inputEmail" 
+                        class="email-input" 
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+                    <div class="email-error" id="emailError"></div>
+                </div>
+
+                <!-- BOTÃO CALCULAR -->
+                <button class="cta-button cta-success" id="btnCalcular">
+                    Ver Minha Economia Agora
+                </button>
+
+                <!-- RESULTADO (hidden por padrão) -->
+                <div class="result-box hidden" id="boxResultado">
+                    <h3 class="result-title">✨ Resultado da Sua Análise ✨</h3>
+                    
+                    <p class="result-intro">Com sua renda de <strong id="rendaMensalDisplay"></strong>:</p>
+                    
+                    <div class="result-comparison">
+                        <div class="result-item result-bad">
+                            <div class="result-icon">❌</div>
+                            <div class="result-label">Você está pagando:</div>
+                            <div class="result-value" id="impostoAtualDisplay"></div>
+                            <div class="result-percent" id="percentualAtualDisplay"></div>
+                        </div>
+                        
+                        <div class="result-item result-good">
+                            <div class="result-icon">✅</div>
+                            <div class="result-label">Com estrutura otimizada:</div>
+                            <div class="result-value" id="impostoOtimizadoDisplay"></div>
+                            <div class="result-percent" id="percentualOtimizadoDisplay"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-savings">
+                        <div class="savings-icon">💰</div>
+                        <div class="savings-label">ECONOMIA POTENCIAL:</div>
+                        <div class="savings-monthly" id="economiaMensalDisplay"></div>
+                        <div class="savings-annual" id="economiaAnualDisplay"></div>
+                    </div>
+                    
+                    <a href="https://calendly.com" target="_blank" class="cta-button cta-primary cta-calendly">
+                        Quero Diagnóstico Completo<br>
+                        <span class="cta-subtitle">(15 min, gratuito)</span>
+                    </a>
+                    
+                    <p class="result-disclaimer">
+                        Valores aproximados baseados em médias de mercado. Diagnóstico preciso requer análise detalhada da sua situação específica. Planejamento tributário estratégico não é sonegação — utilizamos apenas regimes legais previstos na legislação brasileira.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1️⃣</div>
+                    <h3 class="step-card-title">Diagnóstico Gratuito</h3>
+                    <p class="step-card-subtitle">(15 min)</p>
+                    <p class="step-card-description">
+                        Analisamos sua situação tributária atual e identificamos oportunidades de economia imediata.
+                    </p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2️⃣</div>
+                    <h3 class="step-card-title">Raio-X Tributário Completo</h3>
+                    <p class="step-card-subtitle">(opcional)</p>
+                    <p class="step-card-description">
+                        Simulação detalhada PF vs PJ, análise de Fator R, plano de ação personalizado para sua realidade.
+                    </p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3️⃣</div>
+                    <h3 class="step-card-title">Implementação + Acompanhamento</h3>
+                    <p class="step-card-subtitle"></p>
+                    <p class="step-card-description">
+                        Você economiza enquanto garantimos compliance total. Seu contador atual pode executar nossa estrutura.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="target-audience">
+        <div class="container">
+            <h2 class="section-title">Para Quem É Esta Consultoria</h2>
+            
+            <div class="audience-content">
+                <div class="audience-criteria">
+                    <p class="audience-intro">Esta consultoria é ideal se você:</p>
+                    <ul class="criteria-list">
+                        <li>Fatura R$ 25.000 ou mais por mês</li>
+                        <li>Atua como autônomo ou possui CNPJ</li>
+                        <li>Sente que paga muito imposto</li>
+                        <li>Quer segurança tributária e compliance</li>
+                    </ul>
+                </div>
+                
+                <div class="audience-specialties">
+                    <p class="specialties-intro">Especialidades que mais se beneficiam:</p>
+                    <ul class="specialties-list">
+                        <li>Cirurgia plástica</li>
+                        <li>Ortopedia e traumatologia</li>
+                        <li>Dermatologia</li>
+                        <li>Oftalmologia</li>
+                        <li>Cardiologia</li>
+                        <li>Outras especialidades de alta renda</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Isso é legal?</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>100% legal. Planejamento tributário estratégico não é sonegação. Utilizamos regime Simples Nacional Anexo III e otimização de Fator R, ambos previstos em lei. Trabalhamos dentro das normas da Receita Federal e CRM.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Meu contador já cuida disso.</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>90% dos contadores generalistas não dominam otimização de Fator R específica para médicos. Teste a calculadora acima e compare o resultado com sua tributação atual. A diferença provavelmente será significativa.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Quanto custa?</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Diagnóstico inicial de 15 minutos:</strong> gratuito.</p>
+                        <p><strong>Raio-X tributário completo com plano de ação:</strong> R$ 3.000 (desconto de lançamento, 50% off do valor regular).</p>
+                        <p><strong>Implementação e acompanhamento:</strong> sob consulta após diagnóstico detalhado.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Preciso trocar de contador?</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Não necessariamente. Nossa consultoria desenha a estrutura tributária ótima para você; seu contador atual pode executar a operação do dia a dia (emissão de notas, apuração de impostos). Funcionamos como consultores estratégicos, não substitutos operacionais.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Quanto tempo leva para ver resultados?</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>A economia começa no mês seguinte à implementação da nova estrutura. O processo completo — desde diagnóstico até implementação — leva entre 4 e 8 semanas, dependendo da complexidade do seu caso.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">▶</span>
+                        <span>Como garanto que não vou ter problemas com a Receita?</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Toda estrutura que desenhamos é 100% baseada em regimes tributários legais (Simples Nacional, Lucro Presumido). Fornecemos documentação completa e justificativa técnica para cada decisão. Compliance é nossa prioridade número 1.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact">
+                    <h3>CONTATO:</h3>
+                    <p>Email: contato@planejamentomedicodf.com.br</p>
+                    <p>WhatsApp: (61) XXXXX-XXXX</p>
+                    <p>Brasília - Distrito Federal</p>
+                </div>
+                
+                <div class="footer-disclaimer">
+                    <h3>DISCLAIMER LEGAL:</h3>
+                    <p>
+                        Consultoria especializada em planejamento tributário estratégico para médicos.
+                        Não prestamos serviços contábeis operacionais (emissão de notas fiscais, 
+                        apuração de impostos, declarações). Resultados dependem de análise individual 
+                        e podem variar conforme situação específica de cada profissional.
+                    </p>
+                    <p>
+                        Planejamento tributário ≠ sonegação fiscal. Todos os regimes recomendados 
+                        são previstos na legislação brasileira vigente.
+                    </p>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>© 2026 Rocha & Calazans - Planejamento Tributário para Médicos</p>
+                    <p>Todos os direitos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculadora.js"></script>
+    <script src="js/faq.js"></script>
+</body>
+</html>
